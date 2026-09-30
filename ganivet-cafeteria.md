@@ -1,3 +1,9 @@
+---
+layout: spanish
+lang: es-ES
+locale: es_ES
+---
+
 # Carta de cafetería del Hotel Porcel Ganivet
 
 Versión accesible en español de la carta de cafetería de 2026.
