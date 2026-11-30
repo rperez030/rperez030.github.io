@@ -1,0 +1,234 @@
+/* Ya que usas IA, que no deje a nadie fuera: a11yConf 2026.
+   Colores comprobados con la fórmula de WebAIM:
+   texto #2B211C sobre #FBF7F2, 14,72:1; acento #9C3F22 sobre #FBF7F2, 6,25:1, y sobre #F3E6DA, 5,44:1;
+   texto secundario #5E4B40, 7,70:1; código #F6EEE4 sobre #2B211C, 13,66:1, y su acento #E8B58A, 8,53:1;
+   botón #FFFFFF sobre #9C3F22, 6,67:1; foco #1F3A5F sobre #FBF7F2, 10,76:1. */
+
+:root {
+  --fondo: #FBF7F2;
+  --fondo-suave: #F3E6DA;
+  --texto: #2B211C;
+  --texto-suave: #5E4B40;
+  --acento: #9C3F22;
+  --codigo-fondo: #2B211C;
+  --codigo-texto: #F6EEE4;
+  --codigo-acento: #E8B58A;
+  --foco: #1F3A5F;
+  --borde: #D9C6B4;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+html { background: var(--fondo); }
+
+body {
+  margin: 0;
+  color: var(--texto);
+  background: var(--fondo);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, li[tabindex="-1"]:focus, .foco-lectura:focus { outline: none; }
+
+a { color: var(--acento); text-underline-offset: 0.18em; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--fondo-suave);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+
+pre {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--codigo-fondo);
+  color: var(--codigo-texto);
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 0.85em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+pre code { background: none; padding: 0; color: inherit; font-size: 1em; }
+pre .marca { color: var(--codigo-acento); font-weight: 600; }
+
+/* ---------- Controles: índice y modo de presentación ---------- */
+
+.controles {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-start;
+}
+
+.indice summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--acento);
+  padding: 0.35rem 0;
+}
+.indice ol { margin: 0.5rem 0 0; padding-left: 1.75rem; }
+.indice li { margin: 0.2rem 0; }
+
+.boton {
+  font: inherit;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: var(--acento);
+  border: 2px solid var(--acento);
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  cursor: pointer;
+}
+.boton:hover { background: #7E3119; border-color: #7E3119; }
+.boton.secundario { color: var(--acento); background: var(--fondo); }
+.boton.secundario:hover { color: #FFFFFF; background: #7E3119; }
+.boton:disabled { opacity: 0.45; cursor: default; }
+.botones { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.ayuda-teclas { margin: 0.35rem 0 0; color: var(--texto-suave); font-size: 0.95rem; }
+
+/* ---------- Diapositivas en modo de lectura ---------- */
+
+main { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+.diapositiva {
+  padding: 2.5rem 0 3rem;
+  border-bottom: 1px solid var(--borde);
+}
+.diapositiva:last-child { border-bottom: none; }
+
+.numero {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+
+h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.15; margin: 0 0 1.25rem; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+
+.diapositiva ul, .diapositiva ol { padding-left: 1.5rem; }
+.diapositiva li { margin: 0.45rem 0; }
+.diapositiva li > ul { margin-top: 0.35rem; }
+
+.entrada { font-size: 1.25em; font-family: var(--serif); }
+
+.subtitulo { font-weight: 600; margin: 1.5rem 0 0.25rem; }
+
+.conclusion {
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--fondo-suave);
+  border-left: 6px solid var(--acento);
+  border-radius: 0 10px 10px 0;
+  font-family: var(--serif);
+  font-size: 1.15em;
+}
+
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+.dos-columnas pre { margin-top: 0.25rem; }
+@media (max-width: 45rem) { .dos-columnas { grid-template-columns: 1fr; } }
+
+details.regla-completa { margin-top: 1.5rem; border: 1px solid var(--borde); border-radius: 10px; padding: 0.5rem 1rem; }
+details.regla-completa summary { cursor: pointer; font-weight: 600; color: var(--acento); }
+details.regla-completa h3 { font-family: var(--serif); font-size: 1.3rem; margin: 1.25rem 0 0.5rem; }
+details.regla-completa h4 { font-size: 1.05rem; margin: 1rem 0 0.25rem; }
+
+.portada { text-align: left; }
+.portada .autor { font-size: 1.3em; margin: 0.5rem 0 0; }
+.portada .evento { color: var(--texto-suave); margin: 0.25rem 0 0; }
+
+.mecanismos { display: grid; gap: 1rem; margin: 1rem 0 0; }
+.mecanismos > div { background: var(--fondo-suave); border-radius: 12px; padding: 1rem 1.25rem; }
+.mecanismos dt { font-family: var(--serif); font-weight: 700; font-size: 1.2em; color: var(--acento); margin: 0 0 0.25rem; }
+.mecanismos dt code { font-size: 0.75em; color: var(--texto); }
+.mecanismos dd { margin: 0; }
+
+.receta { counter-reset: paso; list-style: none; padding: 0 !important; display: grid; gap: 0.75rem; }
+.receta li { counter-increment: paso; display: grid; grid-template-columns: 2.6rem 1fr; gap: 0 0.75rem; align-items: start; margin: 0 !important; }
+.receta li::before {
+  content: counter(paso);
+  display: grid; place-items: center;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: var(--acento); color: #FFFFFF; font-weight: 700;
+}
+
+/* Repetición de la sesión */
+.pasos { list-style: none; padding: 0 !important; counter-reset: paso; }
+.pasos > li { counter-increment: paso; position: relative; padding: 0.5rem 0 0.75rem 3.25rem; margin: 0 !important; border-left: 3px solid var(--borde); margin-left: 1.1rem !important; }
+.pasos > li::before {
+  content: counter(paso);
+  position: absolute; left: -1.25rem; top: 0.45rem;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--acento); color: #FFFFFF; font-weight: 700;
+}
+.pasos blockquote { margin: 0.5rem 0; padding: 0.5rem 1rem; border-left: 4px solid var(--acento); background: var(--fondo-suave); }
+.capturas { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.75rem 0; }
+.capturas figure { margin: 0; flex: 1 1 18rem; }
+.capturas img { width: 100%; height: auto; border: 1px solid var(--borde); border-radius: 8px; background: #FFFFFF; }
+.capturas figcaption { font-size: 0.9rem; color: var(--texto-suave); margin-top: 0.25rem; }
+.capturas .movil { flex: 0 1 12rem; }
+
+/* ---------- Modo de presentación ---------- */
+
+body.presentacion { font-size: clamp(1.05rem, 1.3vw, 1.75rem); }
+body.presentacion main { max-width: 78rem; padding-bottom: 0; }
+body.presentacion .diapositiva[hidden] { display: none; }
+body.presentacion .diapositiva {
+  min-height: 100vh;
+  padding: 4vh 0 7vh;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body.presentacion .controles {
+  position: fixed;
+  left: 1rem; bottom: 0.75rem;
+  z-index: 10;
+  padding: 0;
+  font-size: 1rem;
+  max-width: calc(100% - 8rem);
+  align-items: flex-end;
+}
+body.presentacion .indice[open] {
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  max-height: 70vh;
+  overflow: auto;
+}
+body.presentacion .ayuda-teclas { display: none; }
+body.presentacion .portada h1 { font-size: clamp(2.6rem, 5.5vw, 5rem); }
+
+.contador { display: none; }
+body.presentacion .contador {
+  display: block;
+  position: fixed; right: 1.25rem; bottom: 0.75rem;
+  margin: 0; font-size: 1rem; color: var(--texto-suave);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.presentacion .pasos > li:not([hidden]) { animation: aparecer 0.35s ease-out; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+}

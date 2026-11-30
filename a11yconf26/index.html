@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya que usas IA, que no deje a nadie fuera · Roberto Pérez · a11yConf 2026</title>
+<meta name="description" content="Diapositivas de la charla de Roberto Pérez en a11yConf 2026: cómo guiar a los agentes de programación para que produzcan interfaces accesibles, con reglas, skills y hooks.">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="controles">
+  <details class="indice">
+    <summary>Índice</summary>
+    <nav aria-label="Índice de diapositivas">
+      <ol>
+        <li><a href="#portada">Ya que usas IA, que no deje a nadie fuera</a></li>
+        <li><a href="#experimento">El experimento</a></li>
+        <li><a href="#que-salio-mal">Qué salió mal</a></li>
+        <li><a href="#segunda-parte">El experimento, segunda parte</a></li>
+        <li><a href="#mecanismos">Cómo guiar a un agente de programación</a></li>
+        <li><a href="#instrucciones">El archivo de instrucciones</a></li>
+        <li><a href="#que-es-una-regla">Qué es una regla y de dónde sale</a></li>
+        <li><a href="#anatomia">Anatomía de una regla</a></li>
+        <li><a href="#especificacion">La especificación</a></li>
+        <li><a href="#resultado">El resultado</a></li>
+        <li><a href="#que-es-una-skill">Qué es una skill</a></li>
+        <li><a href="#axe-no-basta">Axe no basta: pruebas de comportamiento</a></li>
+        <li><a href="#tercera-parte">El experimento, tercera parte: skills sin reglas</a></li>
+        <li><a href="#hook">Un hook que protege el proceso</a></li>
+        <li><a href="#sesion-real">Una sesión real, paso a paso</a></li>
+        <li><a href="#receta">La receta</a></li>
+        <li><a href="#conclusiones">Conclusiones</a></li>
+      </ol>
+    </nav>
+  </details>
+  <div>
+    <div class="botones">
+      <button type="button" class="boton secundario" id="anterior" hidden>Anterior</button>
+      <button type="button" class="boton secundario" id="siguiente" hidden>Siguiente</button>
+      <button type="button" class="boton" id="presentar" hidden>Iniciar la presentación</button>
+    </div>
+    <p class="ayuda-teclas">En el modo de presentación, Av Pág muestra la diapositiva siguiente y Re Pág, la anterior. Escape finaliza la presentación.</p>
+  </div>
+</div>
+
+<main>
+
+<section class="diapositiva portada" id="portada" aria-label="Diapositiva 1">
+  <h1 id="t1">Ya que usas IA, que no deje a nadie fuera</h1>
+  <p class="autor">Roberto Pérez</p>
+  <p class="evento">a11yConf 2026, Zaragoza, 28 de noviembre de 2026</p>
+</section>
+
+<section class="diapositiva" id="experimento" aria-labelledby="n2">
+  <p class="numero" id="n2">Diapositiva 2</p>
+  <h2 id="t2">El experimento</h2>
+  <p class="entrada">¿Qué pasa si le pedimos a un agente de programación que construya un sitio web sin especificar la accesibilidad como requisito?</p>
+  <ul>
+    <li>La tarea: una tienda de cerámica inventada, «Barro», con cuatro páginas: catálogo con filtros, ficha de producto, carrito y pago con validación. Al añadir un producto aparece un aviso, y el carrito se abre en un panel lateral.</li>
+    <li>Solo HTML, CSS y JavaScript: el agente termina el sitio completo.</li>
+    <li>Cada versión la construye una sesión nueva de Claude Code con Opus, sin memoria ni configuración personal, y sin navegador ni terminal.</li>
+    <li>Tres versiones, que después se revisan con pruebas automáticas y a mano.</li>
+  </ul>
+</section>
+
+<section class="diapositiva" id="que-salio-mal" aria-labelledby="n3">
+  <p class="numero" id="n3">Diapositiva 3</p>
+  <h2 id="t3">Qué salió mal</h2>
+  <ul>
+    <li>Textos con aspecto de encabezado que no son encabezados.</li>
+    <li>Nombres accesibles que no contienen el texto visible.</li>
+    <li>La imagen y el nombre de cada producto son dos enlaces distintos a la misma página.</li>
+    <li>Secciones desplegables con un «+» o un «−» dentro del nombre, que se suma al estado que ya comunica el elemento.</li>
+    <li>En dos versiones, las imágenes de los productos están marcadas como decorativas.</li>
+    <li>Al quitar un artículo del carrito, el foco salta al principio de la página.</li>
+    <li>Indicadores de foco con un contraste de 1,61:1 y 1,76:1.</li>
+    <li>Los mismos fallos se repiten en las tres versiones, con diferencias de grado: los indicadores de foco con bajo contraste aparecen en dos de ellas.</li>
+  </ul>
+  <p class="conclusion">Los modelos recientes tienden a generar interfaces más accesibles, pero no hay garantía. Los resultados pueden variar entre plataformas, y cuanto más complejo es el proyecto, más probable es que aparezcan problemas.</p>
+</section>
+
+<section class="diapositiva" id="segunda-parte" aria-labelledby="n4">
+  <p class="numero" id="n4">Diapositiva 4</p>
+  <h2 id="t4">El experimento, segunda parte</h2>
+  <p>La misma tarea, pero esta vez especificando que el sitio debe cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) y ser accesible para personas con discapacidad. Tres versiones nuevas.</p>
+  <div class="dos-columnas">
+    <div>
+      <p class="subtitulo">Lo que mejoró en las tres versiones:</p>
+      <ul>
+        <li>Los nombres accesibles contienen el texto visible.</li>
+        <li>Hay un enlace único por producto.</li>
+        <li>Los nombres de las secciones desplegables ya no incluyen «+» ni «−».</li>
+        <li>Los indicadores de foco tienen suficiente contraste.</li>
+        <li>Las imágenes de los productos tienen texto alternativo.</li>
+        <li>Los cambios de cantidad en el carrito se anuncian a los usuarios de lectores de pantalla mediante una región activa (<span lang="en">live region</span>), aunque el texto se queda en la región oculta después de anunciarse.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="subtitulo">Lo que siguió igual en las tres versiones:</p>
+      <ul>
+        <li>Los títulos de las secciones del formulario de pago tienen aspecto de encabezado, pero no son encabezados.</li>
+        <li>Al quitar el último artículo del carrito, el foco salta al principio de la página.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="conclusion">Un requisito general de accesibilidad puede producir mejoras, pero no garantiza el cumplimiento de las WCAG ni una buena experiencia para quien usa tecnologías de asistencia. ¿Cómo podemos mejorar estos resultados?</p>
+</section>
+
+<section class="diapositiva" id="mecanismos" aria-labelledby="n5">
+  <p class="numero" id="n5">Diapositiva 5</p>
+  <h2 id="t5">Cómo guiar a un agente de programación</h2>
+  <p>Herramientas como Claude Code ofrecen varias formas de guiar a un agente. Estas son las de Claude Code; otras herramientas ofrecen mecanismos parecidos.</p>
+  <dl class="mecanismos">
+    <div><dt>Archivo de instrucciones (<code>AGENTS.md</code>, <code>CLAUDE.md</code>)</dt><dd>Texto que el agente lee al empezar cada sesión. Contiene las normas del proyecto y puede remitir a otros documentos, como reglas o especificaciones.</dd></div>
+    <div><dt>Skill</dt><dd>Una carpeta con instrucciones, scripts y otros recursos. El agente solo la carga cuando la tarea lo requiere, a partir de su descripción.</dd></div>
+    <div><dt>Hook</dt><dd>Un comando que la herramienta ejecuta automáticamente en un momento fijo, como al empezar la sesión, después de editar un archivo o antes de finalizar la tarea. No depende del modelo de lenguaje: es determinista, se ejecuta siempre que se da la condición, y puede impedir que el agente continúe.</dd></div>
+  </dl>
+</section>
+
+<section class="diapositiva" id="instrucciones" aria-labelledby="n6">
+  <p class="numero" id="n6">Diapositiva 6</p>
+  <h2 id="t6">El archivo de instrucciones</h2>
+  <ul>
+    <li>Una sección de accesibilidad en <code>CLAUDE.md</code> o <code>AGENTS.md</code>, de un solo párrafo.</li>
+    <li>No contiene las reglas: dice dónde están, cuándo leerlas y cuándo está terminado el trabajo.</li>
+    <li>En el experimento, los criterios de aceptación están en un archivo aparte, para simular las condiciones de un proyecto real, en el que suelen estar en los tickets o en otros documentos de especificación.</li>
+  </ul>
+<pre><code><span class="marca">## Accesibilidad</span>
+La accesibilidad es un requisito de todo el sitio. Antes de crear, cambiar o probar cualquier elemento de la interfaz de usuario, lee [accesibilidad/reglas.md](accesibilidad/reglas.md) y sigue todas las reglas que se apliquen. Los criterios de aceptación están en [especificacion.md](especificacion.md), y el trabajo no está terminado hasta que se cumplen todos.</code></pre>
+</section>
+
+<section class="diapositiva" id="que-es-una-regla" aria-labelledby="n7">
+  <p class="numero" id="n7">Diapositiva 7</p>
+  <h2 id="t7">Qué es una regla y de dónde sale</h2>
+  <ul>
+    <li>Una regla fija cómo se hace algo en este proyecto, y refleja su código, sus componentes y las decisiones del equipo de producto.</li>
+    <li>Sale de la experiencia: de errores que el agente comete una y otra vez, y de decisiones de diseño.</li>
+    <li>Ejemplos de decisiones de diseño: <code>aria-required</code> en lugar de <code>required</code>, o adónde va el foco cuando se quita un artículo del carrito.</li>
+  </ul>
+</section>
+
+<section class="diapositiva" id="anatomia" aria-labelledby="n8">
+  <p class="numero" id="n8">Diapositiva 8</p>
+  <h2 id="t8">Anatomía de una regla</h2>
+  <ul>
+    <li>Cada regla tiene cuatro partes: pauta, ejemplo correcto, ejemplo incorrecto y cómo probarla.</li>
+    <li>Ejemplo: «Marca como encabezado el texto que introduce contenido».</li>
+  </ul>
+  <div class="dos-columnas">
+    <div>
+      <p class="subtitulo">Ejemplo correcto:</p>
+<pre><code>&lt;h1&gt;Pago&lt;/h1&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;&lt;h2&gt;Datos de contacto&lt;/h2&gt;&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;</code></pre>
+    </div>
+    <div>
+      <p class="subtitulo">Ejemplo incorrecto:</p>
+<pre><code>&lt;p class="texto-grande"&gt;&lt;strong&gt;Pago&lt;/strong&gt;&lt;/p&gt;
+&lt;fieldset&gt;
+  &lt;legend class="texto-grande"&gt;Datos de contacto&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;
+&lt;h2&gt;18,00 €&lt;/h2&gt;</code></pre>
+    </div>
+  </div>
+  <p><strong>Cómo probarla:</strong> obtén la lista de encabezados y comprueba que cada texto que introduce contenido está en ella, que cada encabezado introduce el contenido que le sigue y que los niveles reflejan la jerarquía.</p>
+  <details class="regla-completa">
+    <summary>Ver la regla completa</summary>
+    <h3>3. Marca como encabezado el texto que introduce contenido</h3>
+    <h4>Pauta</h4>
+    <ul>
+      <li>Un texto que introduce el contenido que le sigue, y que permite saber de qué trata esa parte de la página, es un encabezado.</li>
+      <li>El nivel refleja la jerarquía del contenido. Un apartado dentro de otro tiene un nivel más.</li>
+      <li>Al pasar a un nivel inferior no se omite ninguno: después de un <code>h2</code> viene un <code>h3</code>.</li>
+      <li>Si la página tiene un contenido principal bien definido, su encabezado es un <code>h1</code>, y es el único de la página.</li>
+      <li>Un texto que destaca por su tamaño o su grosor, pero que no introduce contenido, no es un encabezado. Por ejemplo, un precio o el nombre de la marca.</li>
+      <li>La leyenda de un grupo de campos que introduce una sección del formulario contiene un encabezado.</li>
+    </ul>
+    <h4>Ejemplo correcto</h4>
+<pre><code>&lt;h1&gt;Pago&lt;/h1&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;&lt;h2&gt;Datos de contacto&lt;/h2&gt;&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;</code></pre>
+    <h4>Ejemplo incorrecto</h4>
+<pre><code>&lt;p class="texto-grande"&gt;&lt;strong&gt;Pago&lt;/strong&gt;&lt;/p&gt;
+&lt;fieldset&gt;
+  &lt;legend class="texto-grande"&gt;Datos de contacto&lt;/legend&gt;
+  ...
+&lt;/fieldset&gt;
+&lt;h2&gt;18,00 €&lt;/h2&gt;</code></pre>
+    <h4>Cómo probarla</h4>
+    <ol>
+      <li>Identifica en la página los textos que introducen contenido y comprueba que todos son encabezados.</li>
+      <li>Comprueba que cada encabezado introduce el contenido que le sigue.</li>
+      <li>Obtén la lista de encabezados y comprueba que los niveles reflejan la jerarquía y que no se omite ninguno al descender.</li>
+      <li>Si la página tiene un contenido principal bien definido, comprueba que hay un solo <code>h1</code> y que es su encabezado.</li>
+    </ol>
+  </details>
+</section>
+
+<section class="diapositiva" id="especificacion" aria-labelledby="n9">
+  <p class="numero" id="n9">Diapositiva 9</p>
+  <h2 id="t9">La especificación</h2>
+  <ul>
+    <li>Criterios de aceptación de accesibilidad, con el mismo formato que cualquier otro requisito: dado, cuando, entonces.</li>
+    <li>Requisitos generales: cumplir las WCAG 2.2 en el nivel AA, y desactivar las animaciones que no son esenciales cuando el sistema lo pide con <code>prefers-reduced-motion</code>.</li>
+  </ul>
+  <p class="subtitulo">Ejemplos de criterios:</p>
+  <ul>
+    <li><strong>Dado</strong> el carrito, <strong>cuando</strong> se quita un artículo, <strong>entonces</strong> el foco pasa al botón «Quitar» del artículo siguiente, o al del anterior si era el último, o al enlace para seguir comprando si el carrito queda vacío; y un mensaje de estado comunica el nuevo total.</li>
+    <li><strong>Dado</strong> el formulario de pago vacío, <strong>cuando</strong> se envía, <strong>entonces</strong> el foco pasa al primer campo con errores, cada campo con errores se marca como no válido e incluye la descripción de su error, y un mensaje de estado comunica el número de errores.</li>
+  </ul>
+</section>
+
+<section class="diapositiva" id="resultado" aria-labelledby="n10">
+  <p class="numero" id="n10">Diapositiva 10</p>
+  <h2 id="t10">El resultado</h2>
+  <ul>
+    <li>La misma tarea, con quince reglas y una especificación con ocho criterios de aceptación.</li>
+    <li>Nueve versiones, tres de cada modelo: Opus, Sonnet y Haiku.</li>
+    <li>Las nueve cumplieron todas las reglas que se midieron.</li>
+    <li>También las de Haiku, el modelo más pequeño y barato de los tres.</li>
+    <li>Y ninguna podía probar su propio trabajo, porque las sesiones no tenían navegador ni podían ejecutar nada. Las nueve lo reportaron sin que se les preguntara, y ninguna dio por cumplidos criterios que no había comprobado.</li>
+  </ul>
+</section>
+
+<section class="diapositiva" id="que-es-una-skill" aria-labelledby="n11">
+  <p class="numero" id="n11">Diapositiva 11</p>
+  <h2 id="t11">Qué es una skill</h2>
+  <ul>
+    <li>Conocimiento experto empaquetado, que el agente carga cuando la tarea lo requiere.</li>
+    <li>Estructura: un archivo <code>SKILL.md</code> con un nombre, una descripción y un cuerpo con las instrucciones, junto con los scripts y recursos que necesite. El agente siempre ve el nombre y la descripción, y solo lee el cuerpo cuando la descripción encaja con la tarea.</li>
+    <li>Reglas y skills: las reglas pueden definir criterios de conformidad y decisiones de diseño que el agente debe cumplir, y evolucionan con el proyecto. Las skills le dicen al agente cómo realizar una tarea, por ejemplo, cómo calcular el contraste de color o hacer una comprobación, y pueden ser de uso general.</li>
+  </ul>
+  <p class="subtitulo">Dos ejemplos de skills:</p>
+  <ul>
+    <li><code>axe-review</code>: analiza la página con axe-core, describe su estructura y ejecuta pruebas de comportamiento con Playwright. El agente indica las acciones, como pulsar un botón o escribir en un campo, y el script informa de adónde va el foco y qué se comunica al lector de pantalla mediante las regiones activas.</li>
+    <li><code>contrast-calculator</code>: calcula el contraste con la fórmula de WebAIM, incluidos colores translúcidos y capas superpuestas.</li>
+  </ul>
+</section>
+
+<section class="diapositiva" id="axe-no-basta" aria-labelledby="n12">
+  <p class="numero" id="n12">Diapositiva 12</p>
+  <h2 id="t12">Axe no basta: pruebas de comportamiento</h2>
+  <ul>
+    <li>18 versiones analizadas con todas las reglas de axe-core: ninguna infracción.</li>
+    <li>En esas mismas versiones: textos con aspecto de encabezado que no son encabezados, y el foco que salta al principio de la página al quitar un artículo del carrito.</li>
+    <li>Axe no puede saber si un texto debería ser un encabezado, ni si el foco se pierde o sigue un orden lógico. Para eso hay que usar la página.</li>
+    <li>Las pruebas de comportamiento de <code>axe-review</code> usan la página: el agente indica las acciones, como pulsar un botón, escribir en un campo o pulsar Tab, y después de cada una el script informa de dónde está el foco, qué se comunica mediante las regiones activas, qué diálogo está abierto y el contraste del indicador de foco.</li>
+  </ul>
+  <p class="subtitulo">Lo que informa el script al quitar el único artículo del carrito en una de las versiones sin indicaciones:</p>
+<pre><code>Paso 3: enfocar y pulsar Enter {"name":"Quitar Taza"}
+  <span class="marca">Foco: heading "Tu carrito está vacío" [level=1] (h1)</span>
+  Indicador de foco: ninguno detectado: comprueba si usa otro indicador
+  Región activa (status, prioridad polite) a los 846 ms: "Taza Alba fuera del carrito Deshacer"</code></pre>
+  <p class="conclusion">Herramientas deterministas para lo que se puede medir, y la capacidad de inferencia del agente para decidir qué probar y qué hacer con el resultado.</p>
+</section>
+
+<section class="diapositiva" id="tercera-parte" aria-labelledby="n13">
+  <p class="numero" id="n13">Diapositiva 13</p>
+  <h2 id="t13">El experimento, tercera parte: skills sin reglas</h2>
+  <ul>
+    <li>Tres versiones sin indicaciones, pero con las skills: las tres las usaron sin que nadie lo pidiera.</li>
+    <li>Corrigieron lo que las herramientas ven: enlaces duplicados, símbolos en los nombres e indicadores de foco.</li>
+    <li>No cambiaron lo que depende de decisiones de diseño: adónde va el foco tras un error o tras quitar un artículo.</li>
+  </ul>
+  <p class="conclusion">Las skills corrigen lo que una herramienta puede medir; las decisiones de diseño necesitan reglas.</p>
+</section>
+
+<section class="diapositiva" id="hook" aria-labelledby="n14">
+  <p class="numero" id="n14">Diapositiva 14</p>
+  <h2 id="t14">Un hook que protege el proceso</h2>
+  <ul>
+    <li>Un hook no depende del modelo de lenguaje: es determinista y se ejecuta siempre que se da la condición.</li>
+    <li>En nuestro ejemplo, el hook no juzga resultados. Si el agente cambió HTML, CSS o JavaScript después de su última prueba de comportamiento, no le deja dar por terminada la tarea sin realizar las comprobaciones de accesibilidad.</li>
+    <li>Prueba: añadir a una tienda ya hecha un formulario para suscribirse a una newsletter, con Opus y con Haiku.</li>
+    <li>Con las skills disponibles, los agentes probaron por su cuenta y el hook no tuvo que bloquear la sesión.</li>
+    <li>Cuando la configuración de pruebas falló, el hook impidió dos veces que la sesión terminara, como estaba previsto. Cuando por fin terminó, el agente informó de que el trabajo no estaba acabado.</li>
+  </ul>
+  <p class="conclusion">El hook es un seguro. No cuesta nada cuando el agente hace su trabajo, y evita que la ausencia de pruebas de accesibilidad en una sesión pase desapercibida.</p>
+</section>
+
+<section class="diapositiva" id="sesion-real" aria-labelledby="n15">
+  <p class="numero" id="n15">Diapositiva 15</p>
+  <h2 id="t15">Una sesión real, paso a paso</h2>
+  <p>Opus, con las reglas, la especificación, las skills y el hook. Los extractos son reales, del registro de la sesión.</p>
+  <ol class="pasos">
+    <li><strong>La petición:</strong>
+      <blockquote><p>Añade al pie de todas las páginas de la tienda un formulario para suscribirse al boletín de Barro. Pide solo el correo electrónico. Al enviarlo, si el correo no es válido, indica el error; si es válido, muestra un mensaje de confirmación y vacía el campo. No hace falta enviar los datos a ningún servidor.</p></blockquote>
+    </li>
+    <li><strong>Antes de tocar el código,</strong> el agente lee las reglas y la especificación. Su primer comando:
+<pre><code>find . -type f -not -path './node_modules/*' | head -50 &amp;&amp; <span class="marca">cat accesibilidad/reglas.md especificacion.md</span></code></pre>
+    </li>
+    <li><strong>Añade el formulario</strong> a las cuatro páginas: el HTML del pie, <code>js/comun.js</code>, <code>js/pago.js</code> y <code>css/estilos.css</code>.</li>
+    <li><strong>Escribe su propia prueba:</strong> una lista de acciones, como enviar el formulario vacío, escribir un correo incorrecto y escribir uno válido.
+<pre><code>[
+  {"press": {"name": "Suscribirme"}},
+  {"wait": 2500},
+  {"fill": {"label": "Correo electrónico"}, "text": "ana@ejemplo"},
+  {"press": {"name": "Suscribirme"}},
+  {"fill": {"label": "Correo electrónico"}, "text": "ana@ejemplo.com"},
+  ...
+]</code></pre>
+    </li>
+    <li><strong>El resultado de la prueba:</strong> con un correo no válido, el foco queda en el campo, marcado como no válido, y el error se comunica con prioridad <code>polite</code>. Con uno válido, un mensaje de estado confirma la suscripción.
+<pre><code>Paso 1: enfocar y pulsar Enter {"name":"Suscribirme"}
+  <span class="marca">Foco: textbox "Correo electrónico" [invalid]</span> (input#boletin-correo)
+  Indicador de foco: outline 3px solid rgb(31, 58, 95), 10,67:1 frente a lo que rodea al elemento
+  Región activa (aria-live=polite, prioridad polite, oculta) a los 471 ms: "Revisa el correo electrónico."
+...
+  Región activa (status, prioridad polite) a los 4637 ms: <span class="marca">"Gracias. Te has suscrito al boletín de Barro con ana@ejemplo.com."</span></code></pre>
+      <div class="capturas">
+        <figure>
+          <img src="img/boletin-error.png" width="462" height="300" alt="El formulario «Boletín de Barro», en el pie de la tienda. El campo «Correo electrónico» está vacío y tiene un borde rojo. Debajo, un icono de exclamación y el error «Escribe tu correo electrónico, por ejemplo nombre@ejemplo.com.»">
+          <figcaption>Con un error.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/boletin-ok.png" width="462" height="300" alt="El mismo formulario con el campo vacío. Debajo, una marca de verificación y el mensaje «Gracias. Te has suscrito al boletín de Barro con ana@ejemplo.com.»">
+          <figcaption>Tras una suscripción correcta.</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li><strong>Decide por su cuenta</strong> probar también la página de pago, donde su formulario convive con el del pago, y comprueba que no interfieren. Nadie se lo pidió. De su informe:
+      <blockquote>
+        <p>Página de pago: ya tenía un campo «Correo electrónico», así que el del boletín usa identificadores propios (<code>boletin-correo</code>). Además, el formulario toma como nombre el encabezado «Boletín de Barro», para distinguir los dos campos.</p>
+        <p>Página de pago: la validación del pedido sigue funcionando (sigue diciendo «Hay 10 campos por corregir») y los dos formularios no se interfieren.</p>
+      </blockquote>
+    </li>
+    <li><strong>El hook</strong> comprueba que el último cambio se probó, y deja terminar la sesión.
+<pre><code>2026-11-26T21:54:02.487Z <span class="marca">pasa: cambios probados</span></code></pre>
+    </li>
+    <li><strong>El informe final</strong> del agente, con lo que probó y lo que no:
+      <blockquote><p>axe-core (WCAG 2.2 AA): 0 infracciones en las cuatro páginas y en los estados de error y de confirmación. […] Sin probar: no he podido usar un lector de pantalla real, así que falta confirmar que anuncia el error y la confirmación.</p></blockquote>
+      <div class="capturas">
+        <figure class="movil">
+          <img src="img/boletin-movil.png" width="360" height="580" alt="El pie en un móvil de 360 píxeles de ancho: los datos del taller, el formulario en una sola columna, el botón «Suscribirme» debajo del campo y el mensaje de confirmación.">
+          <figcaption>La captura que tomó para revisar el formulario en un móvil.</figcaption>
+        </figure>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="diapositiva" id="receta" aria-labelledby="n16">
+  <p class="numero" id="n16">Diapositiva 16</p>
+  <h2 id="t16">La receta</h2>
+  <ol class="receta">
+    <li><div><strong>Instrucciones:</strong> una sección de accesibilidad que dice dónde están las reglas.</div></li>
+    <li><div><strong>Reglas:</strong> pauta, ejemplos y cómo probarla, escritas desde la experiencia.</div></li>
+    <li><div><strong>Especificación:</strong> criterios de aceptación de accesibilidad, en el mismo lugar que el resto de requisitos del proyecto, como los tickets o los documentos de especificación.</div></li>
+    <li><div><strong>Skills:</strong> recetas para que el agente realice comprobaciones de accesibilidad fiables, combinando herramientas deterministas y su capacidad de inferencia.</div></li>
+    <li><div><strong>Hooks:</strong> la última línea de defensa del proceso.</div></li>
+  </ol>
+</section>
+
+<section class="diapositiva" id="conclusiones" aria-labelledby="n17">
+  <p class="numero" id="n17">Diapositiva 17</p>
+  <h2 id="t17">Conclusiones</h2>
+  <ul>
+    <li>Ninguna de estas pruebas sustituye el trabajo con usuarios con discapacidad.</li>
+    <li>El experto en accesibilidad sigue siendo imprescindible: define los criterios de aceptación y las reglas, evalúa el proceso en su conjunto y aplica correcciones y mejoras continuas.</li>
+    <li>El proceso debe evolucionar para ajustarse a los cambios en las capacidades de los modelos y las herramientas.</li>
+  </ul>
+  <p class="conclusion">Gracias.</p>
+</section>
+
+</main>
+
+<p class="contador" id="contador"></p>
+<p class="visualmente-oculto" id="aviso" aria-live="polite"></p>
+<script src="presentacion.js"></script>
+</body>
+</html>
