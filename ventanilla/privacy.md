@@ -1,5 +1,7 @@
 ---
 title: Ventanilla privacy policy
+layout: plain
+lang: en
 permalink: /ventanilla/privacy/
 ---
 
